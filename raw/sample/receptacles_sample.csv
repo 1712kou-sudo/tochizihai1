@@ -1,0 +1,8 @@
+id,name,municipality_code,category,address,lat,lng,source,source_name,paid
+bunkyo-sample-001,文京区大塚地域包括支援センター,13105,地域包括支援センター,東京都文京区大塚5-40-15,35.7270,139.7284,https://www.city.bunkyo.lg.jp/,文京区 地域包括支援センター一覧,true
+bunkyo-sample-002,ヘルパーステーション春日,13105,訪問介護,東京都文京区春日1-16-21,35.7072,139.7517,https://www.city.bunkyo.lg.jp/,文京区 介護サービス事業所一覧,true
+bunkyo-sample-003,文京区立本郷図書館,13105,図書館,東京都文京区本郷4-15-14,35.7082,139.7604,https://www.city.bunkyo.lg.jp/,文京区 公共施設一覧,false
+bunkyo-sample-004,文京区シルバー人材センター,13105,シルバー人材センター,東京都文京区春日1-16-21,35.7073,139.7516,https://www.city.bunkyo.lg.jp/,文京区 シルバー人材センター,true
+bunkyo-sample-005,文京区立向丘児童館,13105,児童館,東京都文京区向丘2-3-9,35.7204,139.7521,https://www.city.bunkyo.lg.jp/,文京区 児童館一覧,false
+bunkyo-sample-006,小石川社会福祉協議会,13105,社会福祉協議会,東京都文京区小石川3-4-5,35.7133,139.7437,https://www.city.bunkyo.lg.jp/,文京区 社会福祉協議会,false
+bunkyo-sample-007,文京区立水道橋スポーツセンター,13105,スポーツセンター,東京都文京区後楽1-5-1,35.7026,139.7524,https://www.city.bunkyo.lg.jp/,文京区 公共施設一覧,false
