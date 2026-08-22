@@ -1,122 +1,85 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useEffect, useState } from 'react'
+import SearchMode from './modes/SearchMode'
+import OpenMode from './modes/OpenMode'
+import { initMissStore } from './lib/missStore'
 
-function App() {
-  const [count, setCount] = useState(0)
+const TABS = [
+  { id: 'search', label: 'さがす' },
+  { id: 'open',   label: 'ひらく' },
+]
+
+export default function App() {
+  const [mode, setMode] = useState('search')
+  const [municipalities, setMunicipalities] = useState([])
+  const [receptacles, setReceptacles] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    initMissStore()
+
+    Promise.all([
+      fetch('/data/municipalities.json').then((r) => r.json()),
+      fetch('/data/receptacles.json').then((r) => r.json()).catch(() => []),
+    ]).then(([munis, recs]) => {
+      setMunicipalities(munis)
+      setReceptacles(recs)
+      setLoading(false)
+    })
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen text-gray-500 text-lg">
+        データを読み込み中…
+      </div>
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="min-h-screen bg-gray-50">
+      {/* SCR-00 共通ヘッダー（印刷時は非表示） */}
+      <header
+        className="no-print sticky top-0 z-10"
+        style={{ backgroundColor: '#1e3a5f' }}
+      >
+        <div className="max-w-2xl mx-auto px-4 py-3">
+          <p className="text-white font-bold mb-2" style={{ fontSize: '22px' }}>
+            まちの受け皿マップ
           </p>
+          <nav className="flex gap-2">
+            {TABS.map((tab) => {
+              const isActive = mode === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setMode(tab.id)}
+                  className={
+                    isActive
+                      ? 'px-5 py-1.5 rounded font-semibold text-lg bg-white text-[#1e3a5f]'
+                      : 'px-5 py-1.5 rounded font-semibold text-lg text-white/70 hover:text-white/90'
+                  }
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
+          </nav>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <main className="max-w-2xl mx-auto">
+        {mode === 'search' && (
+          <SearchMode
+            receptacles={receptacles}
+            municipalities={municipalities}
+          />
+        )}
+        {mode === 'open' && (
+          <OpenMode municipalities={municipalities} />
+        )}
+      </main>
+    </div>
   )
 }
-
-export default App
