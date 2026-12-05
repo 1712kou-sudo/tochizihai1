@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ConditionForm } from '../components/ConditionForm'
 import EmptyResult from '../components/EmptyResult'
 import ReceptacleCard from '../components/ReceptacleCard'
+import ReceptacleMap from '../components/ReceptacleMap'
 import { matchReceptacles } from '../lib/match'
 
 /**
@@ -35,11 +36,14 @@ export default function SearchMode({ receptacles, municipalities }) {
     return <EmptyResult conditions={conditions} onRelax={handleRelax} />
   }
 
+  const mappableResults = results.filter((r) => r.lat != null && r.lng != null)
+
   return (
     <div className="space-y-4 p-4">
       {results.map((r) => (
         <ReceptacleCard key={r.id} receptacle={r} />
       ))}
+      <ReceptacleMap receptacles={mappableResults} />
       <button
         type="button"
         onClick={handleRelax}
